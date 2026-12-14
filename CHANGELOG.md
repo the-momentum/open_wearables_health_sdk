@@ -1,5 +1,7 @@
 ## Unreleased
 
+* **No foreground service on Android**: the plugin manifest drops `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS` and the `health` service type, so apps no longer need Play Console's foreground service declaration for the SDK. `setSyncNotification` is deprecated and does nothing. **Migration:** remove `setSyncNotification` calls and any of these manifest entries you added yourself. Apps that post their own notifications and relied on the SDK for `POST_NOTIFICATIONS` must declare it in their own manifest.
+
 ## 0.0.28
 
 * Bumped native Android SDK from `v0.13.2` to `v0.13.3`.

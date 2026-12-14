@@ -108,6 +108,8 @@ Background sync runs through WorkManager without a foreground service. The SDK d
 
 If you added `FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS` or a `SystemForegroundService` entry for an earlier version of this SDK, remove them from your `AndroidManifest.xml`. `setSyncNotification` is deprecated and does nothing.
 
+The SDK no longer declares `POST_NOTIFICATIONS` either. If your app posts its own notifications, declare it in your own manifest.
+
 #### Samsung Health
 
 Samsung Health is supported out of the box - the Samsung Health Data SDK is bundled in the Android SDK repository. No extra download needed.
