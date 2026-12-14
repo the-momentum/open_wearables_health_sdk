@@ -306,11 +306,9 @@ class OpenWearablesHealthSdkPlugin : FlutterPlugin, MethodCallHandler, ActivityA
         }
     }
 
+    // No-op: the native SDK no longer runs sync as a foreground service.
+    @Suppress("UNUSED_PARAMETER")
     private fun handleSetSyncNotification(sdk: OpenWearablesHealthSDK, call: MethodCall, result: Result) {
-        sdk.setSyncNotification(
-            title = call.argument<String>("title"),
-            text = call.argument<String>("text")
-        )
         result.success(null)
     }
 

@@ -440,25 +440,13 @@ class OpenWearablesHealthSdk {
     return raw.map((m) => AvailableProvider.fromMap(m)).toList();
   }
 
-  // MARK: - Notification (Android only)
+  // MARK: - Notification (deprecated)
 
-  /// Customizes the foreground notification shown during background sync
-  /// on Android.
-  ///
-  /// Both parameters are optional — pass only what you want to change.
-  /// The values are persisted and survive app restarts.
-  ///
-  /// On iOS this is a no-op.
-  ///
-  /// ```dart
-  /// await OpenWearablesHealthSdk.setSyncNotification(
-  ///   title: 'MyApp',
-  ///   text: 'Synchronizing your fitness data...',
-  /// );
-  /// ```
-  static Future<void> setSyncNotification({String? title, String? text}) async {
-    await _platform.setSyncNotification(title: title, text: text);
-  }
+  /// Does nothing. Background sync on Android no longer runs as a foreground
+  /// service, so there is no sync notification to customize. Kept so existing
+  /// calls keep compiling; remove the call.
+  @Deprecated('Background sync no longer shows a notification; this call does nothing.')
+  static Future<void> setSyncNotification({String? title, String? text}) async {}
 
   // MARK: - Logging
 

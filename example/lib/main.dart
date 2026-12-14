@@ -291,10 +291,6 @@ class _HomePageState extends State<HomePage> {
 
       if (Platform.isAndroid) {
         await _loadAvailableProviders();
-        await OpenWearablesHealthSdk.setSyncNotification(
-          title: '🏃 Open Wearables',
-          text: '⚡ Sync in progress — keeping your health data fresh 💪',
-        );
       }
     } catch (e, stackTrace) {
       debugPrint('Auto-configure failed: $e');
