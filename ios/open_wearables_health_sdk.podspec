@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'open_wearables_health_sdk'
-  s.version          = '0.0.28'
+  s.version          = '0.0.29'
   s.summary          = 'Flutter SDK for background health data synchronization to Open Wearables platform.'
   s.description      = <<-DESC
 Flutter SDK for secure background health data synchronization from Apple HealthKit to the Open Wearables platform.
@@ -14,7 +14,7 @@ Uses the native OpenWearablesHealthSDK under the hood.
   s.source_files = 'open_wearables_health_sdk/Sources/**/*.swift'
 
   s.dependency 'Flutter'
-  s.dependency 'OpenWearablesHealthSDK', '~> 0.16.0'
+  s.dependency 'OpenWearablesHealthSDK', '~> 0.17.0'
 
   s.platform = :ios, '15.0'
   s.swift_version = '5.0'

@@ -1,5 +1,17 @@
 ## Unreleased
 
+## 0.0.29
+
+* Bumped native iOS SDK dependency from `~> 0.16.0` to `~> 0.17.0` (CocoaPods and SPM).
+  - **Deleted samples reach the server**: a sample deleted in HealthKit (heart rate, steps, energy and the other series types, food and water excluded, last year) is removed on the server too. The SDK resends the whole day with `data.replaceRanges`. Requires an Open Wearables release with range replacement (the-momentum/open-wearables#2205); older backends keep the deleted samples.
+  - **Percentages on a 0-100 scale**: body fat, walking asymmetry and the other `%` values are sent as 0-100, the same as on Android. **Requires Open Wearables 0.11.0 or later**: older backends multiply them by 100 again. Upgrade the backend before releasing an app with this version.
+  - Third-party writes (e.g. Oura) no longer report the relaying iPhone as their device.
+* Bumped native Android SDK from `v0.13.3` to `v0.14.0`.
+  - **Deleted records reach the server**: records deleted in Health Connect (series types, last year) are removed on the server the same way as on iOS. On Samsung Health this covers heart rate, blood oxygen, blood glucose, blood pressure, body temperature, floors climbed and body composition, not steps or active calories. Same backend requirement.
+  - **Background sync works on phones without Samsung Health**: Pixel, OnePlus, Xiaomi and other phones now read Health Connect in background sync instead of stopping.
+  - **No foreground service**: background sync no longer shows a notification, and `setSyncNotification` does nothing. Apps that post their own notifications must declare `POST_NOTIFICATIONS` in their own manifest.
+* The new native types of these releases (iOS women's health types, sleeping wrist temperature, workout routes; Health Connect women's health) are not in `HealthDataType` yet.
+
 ## 0.0.28
 
 * Bumped native Android SDK from `v0.13.2` to `v0.13.3`.
