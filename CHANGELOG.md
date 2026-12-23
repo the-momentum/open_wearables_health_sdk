@@ -1,5 +1,10 @@
 ## Unreleased
 
+* **Reproductive health types**: `HealthDataType` now includes the 15 types iOS SDK 0.17.0 already supports: `intermenstrualBleeding`, `infrequentMenstrualCycles`, `irregularMenstrualCycles`, `persistentIntermenstrualBleeding` and `prolongedMenstrualPeriods` (iOS 16+), `progesteroneTestResult`, `contraceptive`, `pregnancy`, `pregnancyTestResult`, `lactation`, `bleedingDuringPregnancy` and `bleedingAfterPregnancy` (iOS 18+), `menopausalState` and `bleedingAfterMenopause` (iOS 27+), `basalBodyTemperature`. On Android, `intermenstrualBleeding` and `basalBodyTemperature` are also read from Health Connect.
+* **Symptoms and health events** (the-momentum/open-wearables#453): `HealthDataType` now includes 39 HealthKit symptoms (`headache`, `fatigue`, `nausea`…) and 12 health events (`highHeartRateEvent`, `irregularHeartRhythmEvent`, `appleStandHour`…; `sleepApneaEvent` needs iOS 18+, `hypertensionEvent` iOS 26.2+). **Requires a native iOS SDK release after 0.17.0**: until this plugin depends on one, they are ignored.
+* The other new types are iOS-only and are ignored on Android.
+* Apps that pass `HealthDataType.values` to `requestAuthorization` now ask for the new types too, so users can see the permission screen again.
+
 ## 0.0.29
 
 * Bumped native iOS SDK dependency from `~> 0.16.0` to `~> 0.17.0` (CocoaPods and SPM).
