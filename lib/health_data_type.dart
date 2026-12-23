@@ -91,9 +91,79 @@ enum HealthDataType {
 
   // Reproductive
   menstrualFlow,
+  intermenstrualBleeding,
+  infrequentMenstrualCycles, // iOS 16+
+  irregularMenstrualCycles, // iOS 16+
+  persistentIntermenstrualBleeding, // iOS 16+
+  prolongedMenstrualPeriods, // iOS 16+
   cervicalMucusQuality,
   ovulationTestResult,
+  progesteroneTestResult,
   sexualActivity,
+  contraceptive,
+  pregnancy,
+  pregnancyTestResult,
+  lactation,
+  bleedingDuringPregnancy, // iOS 18+
+  bleedingAfterPregnancy, // iOS 18+
+  menopausalState, // iOS 27+
+  bleedingAfterMenopause, // iOS 27+
+  basalBodyTemperature,
+
+  // Symptoms (iOS SDK after 0.17.0)
+  abdominalCramps,
+  acne,
+  appetiteChanges,
+  bladderIncontinence,
+  bloating,
+  breastPain,
+  chestTightnessOrPain,
+  chills,
+  constipation,
+  coughing,
+  diarrhea,
+  dizziness,
+  drySkin,
+  fainting,
+  fatigue,
+  fever,
+  generalizedBodyAche,
+  hairLoss,
+  headache,
+  heartburn,
+  hotFlashes,
+  lossOfSmell,
+  lossOfTaste,
+  lowerBackPain,
+  memoryLapse,
+  moodChanges,
+  nausea,
+  nightSweats,
+  pelvicPain,
+  rapidPoundingOrFlutteringHeartbeat,
+  runnyNose,
+  shortnessOfBreath,
+  sinusCongestion,
+  skippedHeartbeat,
+  sleepChanges,
+  soreThroat,
+  vaginalDryness,
+  vomiting,
+  wheezing,
+
+  // Health events (iOS SDK after 0.17.0)
+  appleStandHour,
+  appleWalkingSteadinessEvent,
+  highHeartRateEvent,
+  lowHeartRateEvent,
+  irregularHeartRhythmEvent,
+  lowCardioFitnessEvent,
+  hypertensionEvent, // iOS 26.2+
+  sleepApneaEvent, // iOS 18+
+  environmentalAudioExposureEvent,
+  headphoneAudioExposureEvent,
+  handwashingEvent,
+  toothbrushingEvent,
 
   // Running dynamics (iOS 16+)
   runningPower,
@@ -284,12 +354,148 @@ extension HealthDataTypeId on HealthDataType {
       // Reproductive
       case HealthDataType.menstrualFlow:
         return 'menstrualFlow';
+      case HealthDataType.intermenstrualBleeding:
+        return 'intermenstrualBleeding';
+      case HealthDataType.infrequentMenstrualCycles:
+        return 'infrequentMenstrualCycles';
+      case HealthDataType.irregularMenstrualCycles:
+        return 'irregularMenstrualCycles';
+      case HealthDataType.persistentIntermenstrualBleeding:
+        return 'persistentIntermenstrualBleeding';
+      case HealthDataType.prolongedMenstrualPeriods:
+        return 'prolongedMenstrualPeriods';
       case HealthDataType.cervicalMucusQuality:
         return 'cervicalMucusQuality';
       case HealthDataType.ovulationTestResult:
         return 'ovulationTestResult';
+      case HealthDataType.progesteroneTestResult:
+        return 'progesteroneTestResult';
       case HealthDataType.sexualActivity:
         return 'sexualActivity';
+      case HealthDataType.contraceptive:
+        return 'contraceptive';
+      case HealthDataType.pregnancy:
+        return 'pregnancy';
+      case HealthDataType.pregnancyTestResult:
+        return 'pregnancyTestResult';
+      case HealthDataType.lactation:
+        return 'lactation';
+      case HealthDataType.bleedingDuringPregnancy:
+        return 'bleedingDuringPregnancy';
+      case HealthDataType.bleedingAfterPregnancy:
+        return 'bleedingAfterPregnancy';
+      case HealthDataType.menopausalState:
+        return 'menopausalState';
+      case HealthDataType.bleedingAfterMenopause:
+        return 'bleedingAfterMenopause';
+      case HealthDataType.basalBodyTemperature:
+        return 'basalBodyTemperature';
+
+      // Symptoms (iOS SDK after 0.17.0)
+      case HealthDataType.abdominalCramps:
+        return 'abdominalCramps';
+      case HealthDataType.acne:
+        return 'acne';
+      case HealthDataType.appetiteChanges:
+        return 'appetiteChanges';
+      case HealthDataType.bladderIncontinence:
+        return 'bladderIncontinence';
+      case HealthDataType.bloating:
+        return 'bloating';
+      case HealthDataType.breastPain:
+        return 'breastPain';
+      case HealthDataType.chestTightnessOrPain:
+        return 'chestTightnessOrPain';
+      case HealthDataType.chills:
+        return 'chills';
+      case HealthDataType.constipation:
+        return 'constipation';
+      case HealthDataType.coughing:
+        return 'coughing';
+      case HealthDataType.diarrhea:
+        return 'diarrhea';
+      case HealthDataType.dizziness:
+        return 'dizziness';
+      case HealthDataType.drySkin:
+        return 'drySkin';
+      case HealthDataType.fainting:
+        return 'fainting';
+      case HealthDataType.fatigue:
+        return 'fatigue';
+      case HealthDataType.fever:
+        return 'fever';
+      case HealthDataType.generalizedBodyAche:
+        return 'generalizedBodyAche';
+      case HealthDataType.hairLoss:
+        return 'hairLoss';
+      case HealthDataType.headache:
+        return 'headache';
+      case HealthDataType.heartburn:
+        return 'heartburn';
+      case HealthDataType.hotFlashes:
+        return 'hotFlashes';
+      case HealthDataType.lossOfSmell:
+        return 'lossOfSmell';
+      case HealthDataType.lossOfTaste:
+        return 'lossOfTaste';
+      case HealthDataType.lowerBackPain:
+        return 'lowerBackPain';
+      case HealthDataType.memoryLapse:
+        return 'memoryLapse';
+      case HealthDataType.moodChanges:
+        return 'moodChanges';
+      case HealthDataType.nausea:
+        return 'nausea';
+      case HealthDataType.nightSweats:
+        return 'nightSweats';
+      case HealthDataType.pelvicPain:
+        return 'pelvicPain';
+      case HealthDataType.rapidPoundingOrFlutteringHeartbeat:
+        return 'rapidPoundingOrFlutteringHeartbeat';
+      case HealthDataType.runnyNose:
+        return 'runnyNose';
+      case HealthDataType.shortnessOfBreath:
+        return 'shortnessOfBreath';
+      case HealthDataType.sinusCongestion:
+        return 'sinusCongestion';
+      case HealthDataType.skippedHeartbeat:
+        return 'skippedHeartbeat';
+      case HealthDataType.sleepChanges:
+        return 'sleepChanges';
+      case HealthDataType.soreThroat:
+        return 'soreThroat';
+      case HealthDataType.vaginalDryness:
+        return 'vaginalDryness';
+      case HealthDataType.vomiting:
+        return 'vomiting';
+      case HealthDataType.wheezing:
+        return 'wheezing';
+
+      // Health events (iOS SDK after 0.17.0)
+      case HealthDataType.appleStandHour:
+        return 'appleStandHour';
+      case HealthDataType.appleWalkingSteadinessEvent:
+        return 'appleWalkingSteadinessEvent';
+      case HealthDataType.highHeartRateEvent:
+        return 'highHeartRateEvent';
+      case HealthDataType.lowHeartRateEvent:
+        return 'lowHeartRateEvent';
+      case HealthDataType.irregularHeartRhythmEvent:
+        return 'irregularHeartRhythmEvent';
+      case HealthDataType.lowCardioFitnessEvent:
+        return 'lowCardioFitnessEvent';
+      case HealthDataType.hypertensionEvent:
+        return 'hypertensionEvent';
+      case HealthDataType.sleepApneaEvent:
+        return 'sleepApneaEvent';
+      case HealthDataType.environmentalAudioExposureEvent:
+        return 'environmentalAudioExposureEvent';
+      case HealthDataType.headphoneAudioExposureEvent:
+        return 'headphoneAudioExposureEvent';
+      case HealthDataType.handwashingEvent:
+        return 'handwashingEvent';
+      case HealthDataType.toothbrushingEvent:
+        return 'toothbrushingEvent';
 
       // Running dynamics (iOS 16+)
       case HealthDataType.runningPower:

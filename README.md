@@ -361,16 +361,21 @@ class HealthService {
 | **Glucose** | insulinDelivery (iOS 16+) |
 | **Nutrition** | dietaryEnergyConsumed, dietaryCarbohydrates, dietaryProtein, dietaryFatTotal |
 | **Sleep** | mindfulSession |
-| **Reproductive** | menstrualFlow, cervicalMucusQuality, ovulationTestResult, sexualActivity |
+| **Reproductive** | menstrualFlow, intermenstrualBleeding, infrequentMenstrualCycles (iOS 16+), irregularMenstrualCycles (iOS 16+), persistentIntermenstrualBleeding (iOS 16+), prolongedMenstrualPeriods (iOS 16+), cervicalMucusQuality, ovulationTestResult, progesteroneTestResult, sexualActivity, contraceptive, pregnancy, pregnancyTestResult, lactation, bleedingDuringPregnancy (iOS 18+), bleedingAfterPregnancy (iOS 18+), menopausalState (iOS 27+), bleedingAfterMenopause (iOS 27+), basalBodyTemperature |
+| **Symptoms** | abdominalCramps, acne, appetiteChanges, bladderIncontinence, bloating, breastPain, chestTightnessOrPain, chills, constipation, coughing, diarrhea, dizziness, drySkin, fainting, fatigue, fever, generalizedBodyAche, hairLoss, headache, heartburn, hotFlashes, lossOfSmell, lossOfTaste, lowerBackPain, memoryLapse, moodChanges, nausea, nightSweats, pelvicPain, rapidPoundingOrFlutteringHeartbeat, runnyNose, shortnessOfBreath, sinusCongestion, skippedHeartbeat, sleepChanges, soreThroat, vaginalDryness, vomiting, wheezing |
+| **Health events** | appleStandHour, appleWalkingSteadinessEvent, highHeartRateEvent, lowHeartRateEvent, irregularHeartRhythmEvent, lowCardioFitnessEvent, hypertensionEvent (iOS 26.2+), sleepApneaEvent (iOS 18+), environmentalAudioExposureEvent, headphoneAudioExposureEvent, handwashingEvent, toothbrushingEvent |
 | **Running** | runningPower, runningVerticalOscillation, runningGroundContactTime (iOS 16+) |
 | **Cycling** | cyclingPower, cyclingCadence, cyclingSpeed, cyclingFunctionalThresholdPower (iOS 17+) |
 | **Workouts** | workoutEffortScore, estimatedWorkoutEffortScore (iOS 18+) |
+
+> **Symptoms** and **Health events** need a native iOS SDK release after `0.17.0`. Until this plugin depends on one, they are ignored.
 
 ### Android only
 
 | Category | Types |
 |----------|-------|
 | **Activity** | distanceCycling (Health Connect) |
+| **Reproductive** | menstrualFlow, intermenstrualBleeding, cervicalMucusQuality, ovulationTestResult, sexualActivity, basalBodyTemperature (Health Connect) |
 
 > Types not supported on the current platform are silently ignored during sync.
 
